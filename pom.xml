@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.5.7</version>
+  </parent>
+  <groupId>nova</groupId>
+  <artifactId>novabank</artifactId>
+  <version>2.0.0</version>
+  <packaging>pom</packaging>
+  <name>NovaBank</name>
+  <description>Professional-grade local banking simulator built as Spring Boot microservices with an Angular frontend.</description>
+  <properties>
+    <java.version>21</java.version>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <modules>
+    <module>services/common</module>
+    <module>services/gateway-service</module>
+    <module>services/identity-service</module>
+    <module>services/customer-service</module>
+    <module>services/account-service</module>
+    <module>services/ledger-service</module>
+    <module>services/payment-service</module>
+    <module>services/loan-service</module>
+    <module>services/card-service</module>
+    <module>services/fixed-deposit-service</module>
+    <module>services/review-service</module>
+  </modules>
+</project>

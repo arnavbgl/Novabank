@@ -1,0 +1,25 @@
+{
+  "name": "novabank-ui",
+  "version": "1.0.0",
+  "description": "NovaBank Angular frontend: customer, employee and admin portals",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc --noEmit && esbuild main.ts --target=es2022 --bundle --minify --outfile=../services/gateway-service/src/main/resources/static/app.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@angular/common": "^19.2.25",
+    "@angular/compiler": "^19.2.25",
+    "@angular/core": "^19.2.25",
+    "@angular/forms": "^19.2.25",
+    "@angular/platform-browser": "^19.2.25",
+    "esbuild": "^0.28.2",
+    "rxjs": "^7.8.2",
+    "typescript": "5.8",
+    "zone.js": "^0.15.1"
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaBank • Digital banking</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#17284a;font:16px/1.5 system-ui}main{width:min(1100px,92%);margin:auto;padding:24px 0}header,article,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{background:#102548;color:white;padding:14px 5%}strong{font-size:24px;margin-right:auto;letter-spacing:-1px}section,.login form{background:white;border:1px solid #dce5ef;padding:30px;border-radius:20px;margin-bottom:18px;overflow-wrap:anywhere}nav{margin-bottom:20px;gap:2px}button{border:0;cursor:pointer;padding:12px 17px;font:600 14px system-ui;background:#007769;color:white;border-radius:10px;margin:3px}button:hover{filter:brightness(.91)}button:disabled{opacity:.45;cursor:not-allowed;filter:none}.soft,nav button{background:#e8f0f6;color:#254164}nav .on{background:#112c52;color:white}input,select,textarea{display:block;width:100%;padding:13px;border:1px solid #ccd6e2;border-radius:9px;margin:6px 0 18px;font:inherit}form{max-width:460px;margin-top:22px}.grid,.login{display:grid;grid-template-columns:1fr 1fr;gap:20px}.login{min-height:100vh;align-content:center}.login>*{margin:0!important;padding:clamp(22px,4vw,64px)!important}.login strong{display:block;margin-bottom:72px}.art{background:repeating-radial-gradient(ellipse at 120% 110%,transparent 0 13px,#6af5e42b 14px 15px),linear-gradient(130deg,#0c2149 40%,#007970);color:white}h1{font-size:clamp(32px,4vw,54px);letter-spacing:-2px;line-height:1.12;margin:10px 0}h2{margin:12px 0}small{font-weight:bold;letter-spacing:2px}sub{display:block;font-size:13px;color:#63728a;margin-top:7px}article{justify-content:space-between;border-top:1px solid #e6edf4;padding:18px 0}b{white-space:nowrap}.plus{color:#007869}.alert{background:#fff0ce;padding:14px;border-radius:9px}.directory{max-height:180px;overflow:auto}
+/* Boot fallback: visible until Angular renders inside <nova-root> and replaces it. */
+.boot-fallback{width:min(560px,92%);margin:18vh auto;background:white;border:1px solid #dce5ef;border-radius:20px;padding:36px;text-align:center}
+.boot-fallback strong{display:block;margin:0 0 12px}.boot-error{border-color:#e5a3a3;background:#fdf0f0;color:#7a1f1f;text-align:left}
+/* KYC application form */
+.kyc-form{max-width:none;margin-top:10px}
+.kyc-form fieldset{border:1px solid #dce5ef;border-radius:16px;padding:22px;margin:0 0 20px;background:#fbfdff}
+.kyc-form legend{font-weight:700;font-size:18px;color:#112c52;padding:0 8px}
+.kyc-form label{display:block;font-weight:600;font-size:14px;color:#254164}
+.kyc-form input,.kyc-form select,.kyc-form textarea{margin:6px 0 8px;background:white;font-weight:400;color:#17284a}
+.kyc-form input[type=file]{padding:10px;background:#f3f6fb}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.form-grid .wide{grid-column:1/-1}
+.radio-row,.check-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
+.radio-row label,.check-row label{display:inline-flex;gap:8px;align-items:center;font-weight:500}
+.radio-row input,.check-row input{width:auto;margin:0}
+.check-row{align-items:flex-start}.check-row input{margin-top:4px}
+.field-error{color:#b3261e;font-size:13px;font-weight:600;margin:0 0 12px}
+.hint{display:block;font-size:13px;color:#63728a;font-weight:400;margin:0 0 12px}
+.req{color:#b3261e}
+.otp-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.otp-row>label{flex:1;min-width:180px}
+.otp-demo{background:#e6f4f1;border:1px dashed #007769;color:#04584d;padding:12px 14px;border-radius:9px;font-weight:700;margin:4px 0 14px}
+.progress-wrap{background:#e8f0f6;border-radius:99px;height:12px;overflow:hidden;margin:10px 0 6px}
+.progress-bar{background:#007769;height:100%;transition:width .3s}
+.section-nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.section-nav a{background:#e8f0f6;color:#254164;text-decoration:none;font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px}
+.section-nav a.done{background:#007769;color:white}
+.section-nav a.active{background:#112c52;color:white;outline:2px solid #007769;outline-offset:1px}
+.doc-check{list-style:none;padding:0;margin:10px 0}
+.doc-check li{padding:9px 0;border-top:1px solid #e6edf4;font-size:14px}
+.preview{max-width:180px;max-height:220px;border-radius:12px;border:1px solid #ccd6e2;display:block;margin:8px 0}
+video.preview{width:320px;max-width:100%;max-height:none;background:#102548}
+.file-meta{font-size:13px;color:#254164;margin:0 0 12px}
+.kyc-summary{font-size:14px;color:#254164}
+.kyc-summary sub{white-space:normal}
+@media(max-width:750px){.grid,.login,.form-grid{grid-template-columns:1fr}.login strong{margin-bottom:10px}section{padding:18px}header span{display:none}.kyc-form fieldset{padding:16px}}
+</style>
+<nova-root><div id="boot-fallback" class="boot-fallback"><strong>◈ NovaBank</strong><p>Loading NovaBank…</p></div></nova-root>
+<script src="boot-check.js"></script><script src="app.js"></script><noscript>NovaBank needs JavaScript enabled.</noscript></html>
