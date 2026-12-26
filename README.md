@@ -1,5 +1,7 @@
 # NovaBank — professional-grade banking simulator
 
+Built by **Arnav Baghel** · Live demo: https://novabank-arnav.vercel.app · GitHub: https://github.com/arnavbgl/Novabank
+
 NovaBank is a full-stack banking application built as **10 Spring Boot
 microservices** with an **Angular + TypeScript** frontend. It simulates the
 core workflows of a retail bank — registration, KYC, accounts, transfers,
@@ -135,3 +137,7 @@ simulator, not production banking software.
 ## Licence
 
 MIT — see [LICENSE](LICENSE).
+
+## Author
+
+**Arnav Baghel** — https://github.com/arnavbgl

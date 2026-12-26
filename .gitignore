@@ -30,3 +30,5 @@ services/gateway-service/src/main/resources/static/app.js
 .env
 .env.*
 !.env.example
+__pycache__/
+*.pyc

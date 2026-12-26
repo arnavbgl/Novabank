@@ -8,8 +8,8 @@
     "typecheck": "tsc --noEmit"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Arnav Baghel",
+  "license": "MIT",
   "type": "commonjs",
   "dependencies": {
     "@angular/common": "^19.2.25",
