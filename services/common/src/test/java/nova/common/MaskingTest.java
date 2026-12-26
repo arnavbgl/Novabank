@@ -13,6 +13,19 @@ class MaskingTest {
   }
 
   @Test
+  void handlesShortAndPaddedValues() {
+    assertEquals("12", Masking.last4(" 12 "));
+    assertEquals("", Masking.masked("   "));
+    assertEquals("••••1234", Masking.masked(" 123456781234 "));
+  }
+
+  @Test
+  void hashRejectsBlankValues() {
+    assertThrows(IllegalArgumentException.class, () -> Masking.sha256(null));
+    assertThrows(IllegalArgumentException.class, () -> Masking.sha256("   "));
+  }
+
+  @Test
   void hashIsStableAndNotPlaintext() {
     String hash = Masking.sha256("ABCDE1234F");
     assertEquals(64, hash.length());

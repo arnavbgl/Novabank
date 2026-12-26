@@ -19,6 +19,9 @@ public final class Masking {
   }
 
   public static String sha256(String value) {
+    if (value == null || value.isBlank()) {
+      throw new IllegalArgumentException("Value to hash must not be blank");
+    }
     try {
       var digest = MessageDigest.getInstance("SHA-256");
       return HexFormat.of().formatHex(digest.digest(value.trim().toUpperCase().getBytes(StandardCharsets.UTF_8)));
