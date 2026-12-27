@@ -23,12 +23,28 @@ public final class Internal {
     String role = req.getHeader("X-Actor-Role");
     String name = req.getHeader("X-Actor-Name");
     String email = req.getHeader("X-Actor-Email");
-    if (id == null || role == null) throw new ApiException(HttpStatus.UNAUTHORIZED, "Actor required");
-    return new Dtos.Person(Long.parseLong(id), name == null ? "" : name, email == null ? "" : email, role);
+    if (id == null || id.isBlank() || role == null || role.isBlank()) {
+      throw new ApiException(HttpStatus.UNAUTHORIZED, "Actor required");
+    }
+    long actorId;
+    try {
+      actorId = Long.parseLong(id.trim());
+    } catch (NumberFormatException e) {
+      throw new ApiException(HttpStatus.UNAUTHORIZED, "Actor required");
+    }
+    if (actorId <= 0) throw new ApiException(HttpStatus.UNAUTHORIZED, "Actor required");
+    return new Dtos.Person(
+        actorId,
+        name == null ? "" : name.trim(),
+        email == null ? "" : email.trim(),
+        role.trim());
   }
 
   public static void requireRole(Dtos.Person p, String... roles) {
-    for (String r : roles) if (r.equals(p.role())) return;
+    if (p == null) throw ApiException.unauthorized("Actor required");
+    if (roles != null) {
+      for (String r : roles) if (r != null && r.equals(p.role())) return;
+    }
     throw ApiException.forbidden("Insufficient permissions");
   }
 }
