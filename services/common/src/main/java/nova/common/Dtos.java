@@ -28,9 +28,14 @@ public final class Dtos {
 
   public static Map<String, Object> requestRow(
       String source, Map<String, Object> row, String kind) {
-    var out = new java.util.LinkedHashMap<String, Object>(row);
-    out.put("source", source);
-    out.putIfAbsent("kind", kind);
+    var out = new java.util.LinkedHashMap<String, Object>();
+    if (row != null) {
+      out.putAll(row);
+    }
+    out.put("source", source == null ? "" : source.trim());
+    if (kind != null && !kind.isBlank() && out.get("kind") == null) {
+      out.put("kind", kind.trim());
+    }
     return out;
   }
 }
