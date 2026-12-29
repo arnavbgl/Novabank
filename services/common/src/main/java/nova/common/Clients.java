@@ -8,7 +8,15 @@ public final class Clients {
   private Clients() {}
 
   public static String url(String env, int defaultPort) {
-    return System.getenv().getOrDefault(env, "http://127.0.0.1:" + defaultPort);
+    return urlValue(System.getenv(env), defaultPort);
+  }
+
+  static String urlValue(String configured, int defaultPort) {
+    if (configured == null || configured.isBlank()) {
+      return "http://127.0.0.1:" + defaultPort;
+    }
+    String trimmed = configured.trim().replaceAll("/+$", "");
+    return trimmed.isEmpty() ? "http://127.0.0.1:" + defaultPort : trimmed;
   }
 
   public static RestClient client(String base) {
@@ -38,6 +46,14 @@ public final class Clients {
   }
 
   public static Map audit(String operation, long target, String outcome, String detail) {
-    return Map.of("operation", operation, "target", target, "outcome", outcome, "detail", detail == null ? "" : detail);
+    return Map.of(
+        "operation", clean(operation),
+        "target", target,
+        "outcome", clean(outcome),
+        "detail", clean(detail));
+  }
+
+  private static String clean(String value) {
+    return value == null ? "" : value.trim();
   }
 }
