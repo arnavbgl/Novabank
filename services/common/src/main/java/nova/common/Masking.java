@@ -14,8 +14,11 @@ public final class Masking {
   }
 
   public static String masked(String value) {
-    String l4 = last4(value);
-    return l4.isEmpty() ? "" : "••••" + l4;
+    if (value == null || value.isBlank()) return "";
+    // Never reveal a short value in full: with four or fewer characters the
+    // "last four" would be the entire secret, so mask it completely.
+    if (value.trim().length() <= 4) return "••••";
+    return "••••" + last4(value);
   }
 
   public static String sha256(String value) {

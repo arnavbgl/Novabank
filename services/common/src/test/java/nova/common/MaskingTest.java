@@ -20,6 +20,13 @@ class MaskingTest {
   }
 
   @Test
+  void shortValuesAreMaskedInFull() {
+    assertEquals("••••", Masking.masked("12"));
+    assertEquals("••••", Masking.masked("1234"));
+    assertEquals("••••2345", Masking.masked("12345"));
+  }
+
+  @Test
   void hashRejectsBlankValues() {
     assertThrows(IllegalArgumentException.class, () -> Masking.sha256(null));
     assertThrows(IllegalArgumentException.class, () -> Masking.sha256("   "));
