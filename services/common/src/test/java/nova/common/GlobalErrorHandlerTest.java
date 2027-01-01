@@ -62,4 +62,28 @@ class GlobalErrorHandlerTest {
     assertTrue(new String((byte[]) response.getBody(), StandardCharsets.UTF_8)
         .contains("mobileOtp"));
   }
+
+  @Test
+  void wrongMethodIs405WithAllowHeaderNot500() {
+    var response = handler.methodNotAllowed(
+        new org.springframework.web.HttpRequestMethodNotSupportedException(
+            "DELETE", java.util.List.of("GET", "POST")),
+        request());
+    assertEquals(405, response.getStatusCode().value());
+    assertNotNull(response.getHeaders().getAllow());
+    assertTrue(response.getHeaders().getAllow().contains(org.springframework.http.HttpMethod.GET));
+    assertNotNull(response.getBody());
+    assertEquals(405, response.getBody().status());
+  }
+
+  @Test
+  void wrongContentTypeIs415Not500() {
+    var response = handler.unsupportedMediaType(
+        new org.springframework.web.HttpMediaTypeNotSupportedException(
+            MediaType.TEXT_PLAIN, java.util.List.of(MediaType.APPLICATION_JSON)),
+        request());
+    assertEquals(415, response.getStatusCode().value());
+    assertNotNull(response.getBody());
+    assertEquals(415, response.getBody().status());
+  }
 }

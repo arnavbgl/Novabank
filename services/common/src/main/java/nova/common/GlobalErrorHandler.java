@@ -65,6 +65,26 @@ public class GlobalErrorHandler {
     }
   }
 
+  // Without these, a wrong-method or wrong-content-type call fell through to the
+  // generic handler below and surfaced as a misleading 500.
+  @ExceptionHandler(org.springframework.web.HttpRequestMethodNotSupportedException.class)
+  ResponseEntity<Dtos.ApiError> methodNotAllowed(
+      org.springframework.web.HttpRequestMethodNotSupportedException e, HttpServletRequest req) {
+    var response = body(HttpStatus.METHOD_NOT_ALLOWED, "Method not allowed for this endpoint", req);
+    return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED)
+        .headers(headers -> {
+          if (e.getSupportedHttpMethods() != null) headers.setAllow(e.getSupportedHttpMethods());
+        })
+        .body(response.getBody());
+  }
+
+  @ExceptionHandler(org.springframework.web.HttpMediaTypeNotSupportedException.class)
+  ResponseEntity<Dtos.ApiError> unsupportedMediaType(
+      org.springframework.web.HttpMediaTypeNotSupportedException e, HttpServletRequest req) {
+    return body(HttpStatus.UNSUPPORTED_MEDIA_TYPE,
+        "Unsupported media type: send JSON or the documented form data", req);
+  }
+
   @ExceptionHandler(Exception.class)
   ResponseEntity<Dtos.ApiError> generic(Exception e, HttpServletRequest req) {
     return body(HttpStatus.INTERNAL_SERVER_ERROR, "Unable to complete request", req);
