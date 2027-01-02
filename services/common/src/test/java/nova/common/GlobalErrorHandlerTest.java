@@ -86,4 +86,17 @@ class GlobalErrorHandlerTest {
     assertNotNull(response.getBody());
     assertEquals(415, response.getBody().status());
   }
+
+  @Test
+  void wrongParameterTypeIs400Not500AndDoesNotEchoValue() {
+    var response = handler.typeMismatch(
+        new org.springframework.web.method.annotation.MethodArgumentTypeMismatchException(
+            "abc123", Long.class, "accountId", null, new NumberFormatException("abc123")),
+        request());
+    assertEquals(400, response.getStatusCode().value());
+    assertNotNull(response.getBody());
+    assertEquals(400, response.getBody().status());
+    assertTrue(response.getBody().message().contains("accountId"));
+    assertFalse(response.getBody().message().contains("abc123"));
+  }
 }

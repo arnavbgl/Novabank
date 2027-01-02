@@ -85,6 +85,17 @@ public class GlobalErrorHandler {
         "Unsupported media type: send JSON or the documented form data", req);
   }
 
+  // A value of the wrong type in the path or query (e.g. a non-numeric id) is
+  // a client error, not a server fault; without this it fell through to 500.
+  // The parameter name is safe to report, the submitted value is not echoed.
+  @ExceptionHandler(
+      org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class)
+  ResponseEntity<Dtos.ApiError> typeMismatch(
+      org.springframework.web.method.annotation.MethodArgumentTypeMismatchException e,
+      HttpServletRequest req) {
+    return body(HttpStatus.BAD_REQUEST, "Invalid value for parameter '" + e.getName() + "'", req);
+  }
+
   @ExceptionHandler(Exception.class)
   ResponseEntity<Dtos.ApiError> generic(Exception e, HttpServletRequest req) {
     return body(HttpStatus.INTERNAL_SERVER_ERROR, "Unable to complete request", req);
