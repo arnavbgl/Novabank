@@ -96,6 +96,15 @@ public class GlobalErrorHandler {
     return body(HttpStatus.BAD_REQUEST, "Invalid value for parameter '" + e.getName() + "'", req);
   }
 
+  // An unknown route is a client error, not a server fault; without this it
+  // fell through to the generic handler below and surfaced as a misleading 500.
+  @ExceptionHandler(org.springframework.web.servlet.resource.NoResourceFoundException.class)
+  ResponseEntity<Dtos.ApiError> notFound(
+      org.springframework.web.servlet.resource.NoResourceFoundException e,
+      HttpServletRequest req) {
+    return body(HttpStatus.NOT_FOUND, "No such endpoint", req);
+  }
+
   @ExceptionHandler(Exception.class)
   ResponseEntity<Dtos.ApiError> generic(Exception e, HttpServletRequest req) {
     return body(HttpStatus.INTERNAL_SERVER_ERROR, "Unable to complete request", req);

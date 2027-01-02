@@ -99,4 +99,15 @@ class GlobalErrorHandlerTest {
     assertTrue(response.getBody().message().contains("accountId"));
     assertFalse(response.getBody().message().contains("abc123"));
   }
+
+  @Test
+  void unknownRouteIs404Not500() {
+    var response = handler.notFound(
+        new org.springframework.web.servlet.resource.NoResourceFoundException(
+            org.springframework.http.HttpMethod.GET, "api/no-such-endpoint"),
+        request());
+    assertEquals(404, response.getStatusCode().value());
+    assertNotNull(response.getBody());
+    assertEquals(404, response.getBody().status());
+  }
 }
